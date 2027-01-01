@@ -42,7 +42,7 @@ const FAQ = () => {
     <section id="ob-faq" className="ob-faq">
 
       {/* ── HEADER ── */}
-      <div className="ob-faq-header" data-aos="fade-up">
+      <div className="ob-faq-header">
         <div className="ob-faq-eyebrow">
           <span className="ob-faq-eyebrow-dot"></span>
           Got Questions?
@@ -57,7 +57,7 @@ const FAQ = () => {
       </div>
 
       {/* ── TWO-COLUMN LAYOUT ── */}
-      <div className="ob-faq-body" data-aos="fade-up" data-aos-delay="150">
+      <div className="ob-faq-body">
 
         {/* LEFT: question list */}
         <ul className="ob-faq-list">

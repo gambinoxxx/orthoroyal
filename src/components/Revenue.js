@@ -1,5 +1,4 @@
 import React from 'react'
-import dashboard from '../img/revenue-dashboard.png'
 
 const Revenue = () => {
   return (
@@ -7,7 +6,7 @@ const Revenue = () => {
       <div className="ob-revenue-inner">
 
         {/* ── LEFT: Content ── */}
-        <div className="ob-revenue-content" data-aos="fade-right" data-aos-delay="100">
+        <div className="ob-revenue-content">
 
           {/* Eyebrow label */}
           <div className="ob-revenue-eyebrow">
@@ -50,7 +49,7 @@ const Revenue = () => {
         </div>
 
         {/* ── RIGHT: Image ── */}
-        <div className="ob-revenue-visual" data-aos="fade-left" data-aos-delay="250">
+        <div className="ob-revenue-visual">
 
           {/* Decorative corner bracket top-left */}
           <div className="ob-revenue-bracket ob-revenue-bracket--tl">
@@ -71,7 +70,16 @@ const Revenue = () => {
 
           {/* Image */}
           <div className="ob-revenue-img-wrap">
-            <img src={dashboard} alt="Orthoroyal prosthetics dashboard" className="ob-revenue-img" />
+            <img
+              src="/img/clinic-1200.webp"
+              srcSet="/img/clinic-640.webp 640w, /img/clinic-1200.webp 1200w"
+              sizes="(max-width: 991px) 100vw, 50vw"
+              width="1200"
+              height="800"
+              loading="lazy"
+              alt="Clinician helping a patient walk with a prosthetic leg"
+              className="ob-revenue-img"
+            />
           </div>
 
           {/* Floating badge */}

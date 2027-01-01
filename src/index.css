@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Manrope:wght@300;400;500;600;700&display=swap');
+/* Fonts are declared in public/index.html */
 
 /**
 * Website Name: SymbioticInfotech
@@ -20,6 +20,7 @@
 /* Smooth scroll behavior */
 :root {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* fixed header */
 }
 
 /* Colors */
@@ -361,25 +362,86 @@ section {
 # Header
 --------------------------------------------------------------*/
 .header {
-  transition: all 0.5s;
   z-index: 997;
-  padding: 24px 0;
-}
-
-@media (max-width: 1200px) {
-  .header {
-    padding: 12px 0;
-  }
-}
-
-.header.sticked {
-  background: var(--primary);
-  padding: 12px 0;
+  padding: 8px 0;
+  background: #fff;
+  box-shadow: 0 1px 12px rgba(11, 14, 22, 0.08);
 }
 
 .header .logo img {
-  margin-right: 6px;
+  display: block;
+  width: 101px;
+  height: 56px;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  background: #0b0ced;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.header-call:hover { background: #1c3ab6; color: #fff; }
+
+.header-call-text { display: none; }
+
+.mobile-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b0e16;
+  font-size: 30px;
+  line-height: 1;
+  z-index: 9999;
+}
+
+.mobile-nav-active .mobile-nav-toggle { color: #fff; }
+
+@media (min-width: 1280px) {
+  .header-actions { gap: 32px; }
+  .header-call { padding: 0 20px; }
+  .header-call-text { display: inline; }
+  .mobile-nav-toggle { display: none; }
+}
+
+/* Floating WhatsApp button */
+.ob-whatsapp {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #128c4a;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(11, 14, 22, 0.25);
+}
+
+.ob-whatsapp:hover { background: #0c6e39; color: #fff; }
 
 .header .logo h1 {
   font-size: 30px;
@@ -418,7 +480,7 @@ section {
     font-family: var(--font-default);
     font-size: 1em;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.6);
+    color: #4b5563;
     white-space: nowrap;
     transition: 0.3s;
   }
@@ -434,7 +496,7 @@ section {
   .navbar .active,
   .navbar .active:focus,
   .navbar li:hover > a {
-    color: #fff;
+    color: #0b0ced;
   }
 
   .navbar .dropdown ul {
@@ -503,13 +565,6 @@ section {
   }
 }
 
-@media (min-width: 1280px) {
-  .mobile-nav-show,
-  .mobile-nav-hide {
-    display: none;
-  }
-}
-
 /*--------------------------------------------------------------
 # Mobile Navigation
 --------------------------------------------------------------*/
@@ -575,26 +630,6 @@ section {
   .navbar .dropdown > .dropdown-active,
   .navbar .dropdown .dropdown > .dropdown-active {
     display: block;
-  }
-
-  .mobile-nav-show {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 28px;
-    cursor: pointer;
-    line-height: 0;
-    transition: 0.5s;
-  }
-
-  .mobile-nav-hide {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 32px;
-    cursor: pointer;
-    line-height: 0;
-    transition: 0.5s;
-    position: fixed;
-    right: 15px;
-    top: 35px;
-    z-index: 9999;
   }
 
   .mobile-nav-active {
@@ -1263,7 +1298,7 @@ section {
 
 /* Ghost watermark */
 #ob-footer::before {
-  content: 'ORTHOBOX';
+  content: 'ORTHOROYAL';
   position: absolute;
   bottom: 60px;
   left: 50%;
@@ -4452,6 +4487,18 @@ section {
   animation: obFaqFadeIn 0.35s ease both;
 }
 
+.ob-contact-failure {
+  padding: 14px 18px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  color: #991b1b;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.ob-contact-failure a { color: #991b1b; font-weight: 700; text-decoration: underline; }
+
 .ob-contact-success i { font-size: 1.1rem; flex-shrink: 0; }
 
 /* Submit button */
@@ -5304,4 +5351,44 @@ section {
   }
 
   .ob-about-story-img { height: 240px; }
+}
+
+/*--------------------------------------------------------------
+# Readability: text contrast and tap-target sizes (WCAG AA)
+--------------------------------------------------------------*/
+.ob-svc-num,
+.ob-svc-short,
+.ob-clients-count-label,
+.ob-revenue-stat-label,
+.ob-about-story-stat-label,
+.ob-about-why-big-label,
+.ob-svcpage-eyebrow-label { color: #5b6170; }
+
+.ob-about-story-badge-label,
+.ob-revenue-float-label { color: rgba(255, 255, 255, 0.75); }
+
+#ob-footer { background: #1450bd; }
+.ob-footer-tagline em { color: #f3dc8f; }
+
+.ob-footer-desc,
+.ob-footer-col-title,
+.ob-footer-links li a,
+.ob-footer-contact-label,
+.ob-footer-contact-val,
+.ob-footer-contact-val a,
+.ob-footer-copy,
+.ob-footer-copy span,
+.ob-footer-bottom-btn,
+.ob-footer-bottom-links a,
+.ob-footer-made { color: rgba(255, 255, 255, 0.88); }
+
+.ob-footer-contact-val a { display: inline-block; min-height: 24px; }
+
+.ob-testimonials-track .react-multi-carousel-dot button { margin: 9px; }
+
+.ob-footer-made a { color: #fff; text-decoration: underline; }
+
+/* Keep the end of the footer clear of the floating WhatsApp button */
+@media (min-width: 768px) {
+  .ob-footer-bottom { padding-right: 96px; }
 }

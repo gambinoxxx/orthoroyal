@@ -12,8 +12,8 @@ const Home = () => {
   return (
     <>
       <InnerHeader />
-      <Carousel />
       <main id="main">
+        <Carousel />
         <ServiceList/>
         <ClientList/>
        <Revenue/>

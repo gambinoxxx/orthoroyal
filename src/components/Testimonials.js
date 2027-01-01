@@ -1,10 +1,10 @@
 import React from "react";
 import Carousel from "react-multi-carousel";
-import "react-multi-carousel/lib/styles.css";
-import test1 from "../img/test1.jpg";
-import test2 from "../img/test2.jpg";
-import test3 from "../img/test3.jpg";
-import test4 from "../img/test4.jpg";
+
+const test1 = "/img/test1-160.webp";
+const test2 = "/img/test2-160.webp";
+const test3 = "/img/test3-160.webp";
+const test4 = "/img/test4-160.webp";
 
 const testimonials = [
   {
@@ -79,7 +79,7 @@ const TestimonialCard = ({ id, title, description, name, role, imgSrc }) => (
 
     <div className="ob-tcard-author">
       <div className="ob-tcard-avatar-wrap">
-        <img src={imgSrc} alt={name} className="ob-tcard-avatar" />
+        <img src={imgSrc} alt={name} loading="lazy" className="ob-tcard-avatar" />
         <div className="ob-tcard-avatar-ring"></div>
       </div>
       <div className="ob-tcard-author-info">
@@ -94,7 +94,7 @@ const Testimonials = () => {
   return (
     <section id="ob-testimonials" className="ob-testimonials">
 
-      <div className="ob-testimonials-header" data-aos="fade-up">
+      <div className="ob-testimonials-header">
         <div className="ob-testimonials-eyebrow">
           <span className="ob-testimonials-eyebrow-dot"></span>
           Patient Stories
@@ -108,7 +108,7 @@ const Testimonials = () => {
         </p>
       </div>
 
-      <div className="ob-testimonials-track" data-aos="fade-up" data-aos-delay="150">
+      <div className="ob-testimonials-track">
         <Carousel
           responsive={responsive}
           infinite={true}

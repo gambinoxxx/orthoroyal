@@ -1,9 +1,13 @@
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import React, { useState, useRef } from "react";
 import InnerHeaderBanner from "../components/InnerHeaderBanner";
 import InnerHeader from "../components/InnerHeader";
 import Footer from "../components/Footer";
-import contactHeader from "../img/contact-header.jpg";
 import emailjs from "emailjs-com";
+import { EMAIL, PHONE_DISPLAY, PHONE_LINK, SOCIALS, WHATSAPP_LINK } from "../site";
+import { trackLead } from "../analytics";
+import { newLeadId, sendLead } from "../leads";
+
+const contactHeader = "/img/contact-header-1200.webp";
 
 const contactTiles = [
   {
@@ -14,14 +18,20 @@ const contactTiles = [
   {
     icon: "bi-envelope",
     label: "Email Us",
-    lines: ["info@orthoroyal.com"],
-    link: "mailto:info@orthoroyal.com",
+    lines: [EMAIL],
+    link: `mailto:${EMAIL}`,
   },
   {
     icon: "bi-telephone",
     label: "Call Us",
-    lines: ["+234 09083204947"],
-    link: "tel:+23409083204947",
+    lines: [PHONE_DISPLAY],
+    link: PHONE_LINK,
+  },
+  {
+    icon: "bi-whatsapp",
+    label: "WhatsApp",
+    lines: ["Chat with us"],
+    link: WHATSAPP_LINK,
   },
   {
     icon: "bi-clock",
@@ -30,25 +40,25 @@ const contactTiles = [
   },
 ];
 
+const SEND_ERROR = "Sorry, your message did not send.";
+const EMPTY_FORM = { username: "", email: "", phone: "", subject: "", message: "" };
+
 const Contact = () => {
   const form = useRef();
-  const [inputFields, setInputFields] = useState({
-    username: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const leadId = useRef(null); // kept until saved, so a resend is not a second lead
+  const [inputFields, setInputFields] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(""); // message shown when sending fails
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const { username, email, subject, message } = inputFields;
+  const { username, email, phone, subject, message } = inputFields;
 
   const validateValues = (inputValues) => {
     let errs = {};
     if (inputValues.username.length < 2) errs.username = "Name must be at least 2 characters";
-    if (inputValues.email.length < 5)    errs.email    = "Please enter a valid email address";
+    if (!/^\S+@\S+\.\S+$/.test(inputValues.email.trim())) errs.email    = "Please enter a valid email address";
+    if (inputValues.phone.replace(/\D/g, "").length < 10) errs.phone = "Please enter a phone number with at least 10 digits";
     if (inputValues.subject.length < 5)  errs.subject  = "Subject must be at least 5 characters";
     if (inputValues.message.length < 10) errs.message  = "Message must be at least 10 characters";
     return errs;
@@ -61,38 +71,56 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const validationErrors = validateValues(inputFields);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
     setSending(true);
-    setSubmitting(true);
+    setFailed("");
 
-    emailjs
-      .sendForm("service_k80xoyk", "template_q6z4pl4", form.current, "yV95_dZd7WA5uN3f7")
-      .then(
-        () => {
-          setSending(false);
-          setSent(true);
-          setInputFields({ username: "", email: "", subject: "", message: "" });
-          setTimeout(() => setSent(false), 5000);
-        },
-        (error) => {
-          // log suppressed for production
-          setSending(false);
-        }
-      );
-  };
+    const gotcha = form.current.elements._gotcha.value;
+    leadId.current = leadId.current || newLeadId();
 
-  const finishSubmit = useCallback(() => {}, []);
-
-  useEffect(() => {
-    if (Object.keys(errors).length === 0 && submitting) {
-      finishSubmit();
+    try {
+      const result = await sendLead({
+        id: leadId.current,
+        name: username.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        interest: subject.trim(),
+        message: message.trim(),
+        _gotcha: gotcha,
+      });
+      if (!result.ok) {
+        setFailed(result.message || SEND_ERROR);
+        return;
+      }
+    } catch {
+      setFailed(SEND_ERROR);
+      return;
+    } finally {
+      setSending(false);
     }
-  }, [errors, submitting, finishSubmit]);
+
+    // The enquiry is saved; also email the clinic a copy (not for spam bots).
+    if (!gotcha) {
+      emailjs
+        .send(
+          "service_k80xoyk",
+          "template_q6z4pl4",
+          { username, email, subject, message: `${message}\n\nPhone: ${phone}` },
+          "yV95_dZd7WA5uN3f7"
+        )
+        .catch(() => {});
+      trackLead("form");
+    }
+    leadId.current = null;
+    setInputFields(EMPTY_FORM);
+    setSent(true);
+    setTimeout(() => setSent(false), 5000);
+  };
 
   const fieldClass = (name) =>
     `ob-contact-field${errors[name] ? " ob-contact-field--error" : ""}`;
@@ -108,7 +136,7 @@ const Contact = () => {
           <div className="ob-contact-container">
 
             {/* ── PAGE HEADER ── */}
-            <div className="ob-contact-page-header" data-aos="fade-up">
+            <div className="ob-contact-page-header">
               <div className="ob-contact-eyebrow">
                 <span className="ob-contact-eyebrow-dot"></span>
                 Reach Out
@@ -123,7 +151,7 @@ const Contact = () => {
             </div>
 
             {/* ── INFO TILES ROW ── */}
-            <div className="ob-contact-tiles-row" data-aos="fade-up" data-aos-delay="100">
+            <div className="ob-contact-tiles-row">
               {contactTiles.map((tile, i) => (
                 <div className="ob-contact-tile" key={i}>
                   <div className="ob-contact-tile-icon">
@@ -142,7 +170,7 @@ const Contact = () => {
             </div>
 
             {/* ── FORM CARD ── */}
-            <div className="ob-contact-card" data-aos="fade-up" data-aos-delay="150">
+            <div className="ob-contact-card">
 
               {/* Left aside */}
               <div className="ob-contact-card-aside">
@@ -174,18 +202,11 @@ const Contact = () => {
                 </div>
 
                 <div className="ob-contact-aside-socials">
-                  <a href="https://twitter.com" aria-label="Twitter" target="_blank" rel="noreferrer" className="ob-contact-aside-social">
-                    <i className="bi bi-twitter-x"></i>
-                  </a>
-                  <a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noreferrer" className="ob-contact-aside-social">
-                    <i className="bi bi-facebook"></i>
-                  </a>
-                  <a href="https://www.linkedin.com/company/orthoroyal" aria-label="LinkedIn" target="_blank" rel="noreferrer" className="ob-contact-aside-social">
-                    <i className="bi bi-linkedin"></i>
-                  </a>
-                  <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer" className="ob-contact-aside-social">
-                    <i className="bi bi-instagram"></i>
-                  </a>
+                  {SOCIALS.map(({ label, icon, href }) => (
+                    <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer" className="ob-contact-aside-social">
+                      <i className={`bi ${icon}`}></i>
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -228,6 +249,22 @@ const Contact = () => {
                     </div>
                   </div>
 
+                  <div className="ob-contact-row">
+                  <div className={fieldClass("phone")}>
+                    <input
+                      type="tel"
+                      name="phone"
+                      id="ob-phone"
+                      value={phone}
+                      onChange={handleChange}
+                      autoComplete="tel"
+                      placeholder=" "
+                    />
+                    <label htmlFor="ob-phone">Phone Number</label>
+                    <span className="ob-contact-field-bar"></span>
+                    {errors.phone && <small className="ob-contact-error">{errors.phone}</small>}
+                  </div>
+
                   <div className={fieldClass("subject")}>
                     <input
                       type="text"
@@ -240,6 +277,7 @@ const Contact = () => {
                     <label htmlFor="ob-subject">Subject</label>
                     <span className="ob-contact-field-bar"></span>
                     {errors.subject && <small className="ob-contact-error">{errors.subject}</small>}
+                  </div>
                   </div>
 
                   <div className={`${fieldClass("message")} ob-contact-field--textarea`}>
@@ -256,10 +294,22 @@ const Contact = () => {
                     {errors.message && <small className="ob-contact-error">{errors.message}</small>}
                   </div>
 
+                  <input name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
+
                   {sent && (
-                    <div className="ob-contact-success">
+                    <div className="ob-contact-success" role="status">
                       <i className="bi bi-check-circle-fill"></i>
-                      <span>Message sent! We'll be in touch soon.</span>
+                      <span>Thank you. We'll be in touch soon.</span>
+                    </div>
+                  )}
+
+                  {failed && (
+                    <div className="ob-contact-failure" role="alert">
+                      <span>
+                        {failed} You can also{" "}
+                        <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">WhatsApp us</a> or call{" "}
+                        <a href={PHONE_LINK}>{PHONE_DISPLAY}</a>.
+                      </span>
                     </div>
                   )}
 
