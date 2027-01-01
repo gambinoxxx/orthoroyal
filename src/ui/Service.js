@@ -1,19 +1,20 @@
 import React from "react";
-import education from "../img/prothetics-consultant.jpg";
-import entertainment from "../img/prothetics-repair.jpg";
-import games from "../img/component.JPG";
-import sports from "../img/rehab.jpg";
 import InnerHeaderBanner from "../components/InnerHeaderBanner";
 import InnerHeader from "../components/InnerHeader";
 import Footer from "../components/Footer";
-import serviceHeader from "../img/services-header.jpg";
+
+const education = "/img/service-consultation-960.webp";
+const entertainment = "/img/service-maintenance-674.webp";
+const games = "/img/service-components-660.webp";
+const sports = "/img/service-rehab-720.webp";
+const serviceHeader = "/img/services-header-1200.webp";
 
 const services = [
   {
     id: "01",
     anchor: "Educational-content",
     icon: "bi-clipboard2-pulse",
-    accent: "#f57813",
+    accent: "#a34a07",
     tag: "Assessment & Planning",
     title: "Consultations",
     headline: "Your journey begins with a precise, personalised assessment.",
@@ -35,7 +36,7 @@ const services = [
     id: "02",
     anchor: "Entertainment-content",
     icon: "bi-tools",
-    accent: "#15a04a",
+    accent: "#0f6b33",
     tag: "Upkeep & Repairs",
     title: "Device Maintenance",
     headline: "Peak performance, preserved for the long term.",
@@ -57,7 +58,7 @@ const services = [
     id: "03",
     anchor: "Games",
     icon: "bi-puzzle",
-    accent: "#d4a800",
+    accent: "#7a6000",
     tag: "Technology & Innovation",
     title: "Component Solutions",
     headline: "Access the world's most advanced prosthetic technology.",
@@ -109,7 +110,7 @@ const ServiceSection = ({ service, reverse }) => {
       style={{ "--ob-sp-accent": accent }}
     >
       {/* ── IMAGE PANEL ── */}
-      <div className="ob-svcpage-img-col" data-aos={reverse ? "fade-left" : "fade-right"} data-aos-delay="100">
+      <div className="ob-svcpage-img-col">
         <div className="ob-svcpage-img-wrap">
           {/* Corner brackets */}
           <div className="ob-svcpage-bracket ob-svcpage-bracket--tl">
@@ -123,7 +124,7 @@ const ServiceSection = ({ service, reverse }) => {
             </svg>
           </div>
           <div className="ob-svcpage-img-shadow"></div>
-          <img src={image} alt={imageAlt} className="ob-svcpage-img" />
+          <img src={image} alt={imageAlt} loading="lazy" className="ob-svcpage-img" />
 
           {/* Floating service tag */}
           <div className="ob-svcpage-img-tag">
@@ -134,7 +135,7 @@ const ServiceSection = ({ service, reverse }) => {
       </div>
 
       {/* ── CONTENT PANEL ── */}
-      <div className="ob-svcpage-content-col" data-aos={reverse ? "fade-right" : "fade-left"} data-aos-delay="200">
+      <div className="ob-svcpage-content-col">
 
         {/* Eyebrow */}
         <div className="ob-svcpage-eyebrow">
@@ -190,7 +191,7 @@ const Service = () => {
       <main id="main">
 
         {/* ── Page intro strip ── */}
-        <div className="ob-svcpage-intro" data-aos="fade-up">
+        <div className="ob-svcpage-intro">
           <div className="ob-svcpage-intro-inner">
             <div className="ob-svcpage-intro-eyebrow">
               <span className="ob-svcpage-intro-dot"></span>

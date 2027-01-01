@@ -1,7 +1,9 @@
 import React from "react";
-import footerLogo from '../img/sym-logo.svg';
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
+import { EMAIL, PHONE_DISPLAY, PHONE_LINK, SOCIALS, WHATSAPP_LINK } from "../site";
+
+const footerLogo = "/img/logo.webp";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -21,7 +23,7 @@ const Footer = () => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
               </div>
-              <img src={footerLogo} alt="Orthoroyal" className="ob-footer-logo-img" />
+              <img src={footerLogo} alt="Orthoroyal" width="58" height="32" loading="lazy" className="ob-footer-logo-img" />
             </Link>
 
             <div className="ob-footer-tagline">
@@ -34,15 +36,11 @@ const Footer = () => {
             </p>
 
             <div className="ob-footer-socials">
-              <a href="https://www.facebook.com/share/r/16onM3MSJz/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noreferrer">
-                <i className="bi bi-facebook"></i>
-              </a>
-              <a href="https://www.tiktok.com/@orthoroyal17" aria-label="TikTok" target="_blank" rel="noreferrer">
-                <i className="bi bi-tiktok"></i>
-              </a>
-              <a href="https://www.instagram.com/reel/DMkZUijpLNa/?igsh=MWV1eGE5dGJjNjl5bA==" aria-label="Instagram" target="_blank" rel="noreferrer">
-                <i className="bi bi-instagram"></i>
-              </a>
+              {SOCIALS.map(({ label, icon, href }) => (
+                <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer">
+                  <i className={`bi ${icon}`}></i>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -71,10 +69,10 @@ const Footer = () => {
             <div className="ob-footer-col-title">Our Services</div>
             <ul className="ob-footer-links">
               {[
-                { to: "/services/#Educational-content",   label: "Consultation" },
-                { to: "/services/#Entertainment-content", label: "Device Maintenance" },
-                { to: "/services/#Games",                 label: "Rehabilitation Support" },
-                { to: "/services/#Sports",                label: "Component Solutions" },
+                { to: "/services#Educational-content",   label: "Consultation" },
+                { to: "/services#Entertainment-content", label: "Device Maintenance" },
+                { to: "/services#Games",                 label: "Rehabilitation Support" },
+                { to: "/services#Sports",                label: "Component Solutions" },
               ].map(({ to, label }, i) => (
                 <li key={label}>
                   <HashLink smooth to={to}>
@@ -114,7 +112,10 @@ const Footer = () => {
               </div>
               <div>
                 <div className="ob-footer-contact-label">Phone</div>
-                <div className="ob-footer-contact-val">+234 09083204947</div>
+                <div className="ob-footer-contact-val">
+                  <a href={PHONE_LINK}>{PHONE_DISPLAY}</a><br />
+                  <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+                </div>
               </div>
             </div>
 
@@ -128,7 +129,7 @@ const Footer = () => {
               <div>
                 <div className="ob-footer-contact-label">Email</div>
                 <div className="ob-footer-contact-val">
-                  <a href="mailto:info@orthoroyal.com">info@orthoroyal.com</a>
+                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 </div>
               </div>
             </div>
@@ -157,12 +158,19 @@ const Footer = () => {
           <span className="ob-footer-bottom-sep"></span>
           <button className="ob-footer-bottom-btn" type="button">Terms of Use</button>
           <span className="ob-footer-bottom-sep"></span>
-          <button className="ob-footer-bottom-btn" type="button">Sitemap</button>
+          <a href="/sitemap.xml">Sitemap</a>
         </div>
 
         <div className="ob-footer-made">
           <span className="ob-footer-made-dot"></span>
           Crafted with precision
+        </div>
+
+        <div className="ob-footer-made">
+          <span>
+            Website built &amp; grown by{" "}
+            <a href="https://www.growlinkz.com/?utm_source=orthoroyal.com.ng&utm_medium=footer&utm_campaign=credit" rel="noopener">Growlinkz</a>
+          </span>
         </div>
       </div>
 

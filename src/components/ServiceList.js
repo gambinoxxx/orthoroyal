@@ -52,8 +52,6 @@ const ServiceCard = ({ id, delay, icon, accent, title, shortLine, description })
     <>
       <div
         className="ob-svc-card"
-        data-aos="fade-up"
-        data-aos-delay={delay}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         style={{ '--ob-svc-accent': accent }}
@@ -96,7 +94,7 @@ const ServiceCard = ({ id, delay, icon, accent, title, shortLine, description })
             <h3 className="ob-svc-overlay-title">{title}</h3>
             <p className="ob-svc-overlay-desc">{description}</p>
             <Link to="/services" className="ob-svc-overlay-cta">
-              <span>Learn More</span>
+              <span>Explore {title}</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -112,8 +110,8 @@ const ServiceCard = ({ id, delay, icon, accent, title, shortLine, description })
         aria-hidden={!expanded}
       >
         <p className="ob-svc-mobile-panel-desc">{description}</p>
-        <Link to="/services" className="ob-svc-mobile-panel-cta">
-          Learn More
+        <Link to="/services" className="ob-svc-mobile-panel-cta" tabIndex={expanded ? 0 : -1}>
+          Explore {title}
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
@@ -128,7 +126,7 @@ const ServiceList = () => {
     <section id="ob-services" className="ob-services">
 
       {/* ── HEADER ── */}
-      <div className="ob-services-header" data-aos="fade-up">
+      <div className="ob-services-header">
         <div className="ob-services-eyebrow">
           <span className="ob-services-eyebrow-dot"></span>
           What We Do
@@ -153,7 +151,7 @@ const ServiceList = () => {
       </div>
 
       {/* ── FOOTER CTA ── */}
-      <div className="ob-services-footer" data-aos="fade-up" data-aos-delay="300">
+      <div className="ob-services-footer">
         <span className="ob-services-footer-line"></span>
         <Link to="/services" className="ob-services-all-cta">
           View All Services

@@ -1,12 +1,11 @@
-import React, { useEffect } from 'react';
-import AOS from "aos";
-import '../../node_modules/aos/dist/aos.css';
-import about_img from '../img/company-logojpg.jpg';
-import manag_photo1 from '../img/team/1.png';
+import React from 'react';
 import InnerHeaderBanner from '../components/InnerHeaderBanner';
 import InnerHeader from '../components/InnerHeader';
 import Footer from '../components/Footer';
-import abtHeader from '../img/about-header.jpg';
+
+const about_img = "/img/company-logo-800.webp";
+const manag_photo1 = "/img/team-muyiwa-500.webp";
+const abtHeader = "/img/about-header-1200.webp";
 const values = [
   {
     id: '01',
@@ -43,17 +42,10 @@ const team = [
     name: 'Wemimo Muyiwa',
     role: 'Co-Founder & Clinical Director',
     bio: 'A visionary prosthetist with over 15 years of experience across clinical practice and healthcare leadership. Muyiwa founded Orthoroyal to close the gap in quality prosthetic care across West Africa, bringing international standards to local communities.',
-    twitter: 'https://twitter.com',
-    linkedin: 'https://linkedin.com',
   },
 ];
 
 const About = () => {
-  useEffect(() => {
-    AOS.init({ once: true, duration: 700 });
-    AOS.refresh();
-  }, []);
-
   return (
     <>
       <InnerHeader />
@@ -65,7 +57,7 @@ const About = () => {
         <section id="ob-about-story" className="ob-about-story">
           <div className="ob-about-story-inner">
 
-            <div className="ob-about-story-img-col" data-aos="fade-right" data-aos-delay="100">
+            <div className="ob-about-story-img-col">
               <div className="ob-about-story-img-wrap">
                 <div className="ob-about-story-img-shadow"></div>
                 <div className="ob-about-bracket ob-about-bracket--tl">
@@ -86,15 +78,15 @@ const About = () => {
               </div>
             </div>
 
-            <div className="ob-about-story-content" data-aos="fade-left" data-aos-delay="200">
+            <div className="ob-about-story-content">
               <div className="ob-about-eyebrow">
                 <span className="ob-about-eyebrow-dot"></span>
                 Who We Are
               </div>
-              <h2 className="ob-about-story-heading">
+              <h1 className="ob-about-story-heading">
                 Restoring Movement,<br />
                 Restoring <em>Lives.</em>
-              </h2>
+              </h1>
               <p className="ob-about-story-lead">
                 Orthoroyal was founded in 2024 with a single, clear purpose — to make
                 world-class prosthetic and orthotic care accessible to every African
@@ -138,7 +130,7 @@ const About = () => {
         {/* SECTION 2 — VISION / MISSION / VALUES */}
         <section id="ob-about-vmv" className="ob-about-vmv">
           <div className="ob-about-vmv-inner">
-            <div className="ob-about-vmv-header" data-aos="fade-up">
+            <div className="ob-about-vmv-header">
               <div className="ob-about-eyebrow ob-about-eyebrow--light">
                 <span className="ob-about-eyebrow-dot ob-about-eyebrow-dot--light"></span>
                 What Drives Us
@@ -152,8 +144,6 @@ const About = () => {
                 <div
                   className="ob-about-vmv-card"
                   key={v.id}
-                  data-aos="fade-up"
-                  data-aos-delay={100 + i * 100}
                 >
                   <div className="ob-about-vmv-card-top">
                     <span className="ob-about-vmv-num">{v.id}</span>
@@ -174,7 +164,7 @@ const About = () => {
         {/* SECTION 3 — WHY CHOOSE US */}
         <section id="ob-about-why" className="ob-about-why">
           <div className="ob-about-why-inner">
-            <div className="ob-about-why-left" data-aos="fade-right" data-aos-delay="100">
+            <div className="ob-about-why-left">
               <div className="ob-about-eyebrow">
                 <span className="ob-about-eyebrow-dot"></span>
                 Why Orthoroyal
@@ -192,7 +182,7 @@ const About = () => {
                 <span className="ob-about-why-big-label">Patient Satisfaction Rate</span>
               </div>
             </div>
-            <div className="ob-about-why-right" data-aos="fade-left" data-aos-delay="200">
+            <div className="ob-about-why-right">
               <div className="ob-about-why-grid">
                 {whyUs.map((w, i) => (
                   <div className="ob-about-why-item" key={i}>
@@ -210,7 +200,7 @@ const About = () => {
         {/* SECTION 4 — TEAM */}
         <section id="ob-about-team" className="ob-about-team">
           <div className="ob-about-team-inner">
-            <div className="ob-about-team-header" data-aos="fade-up">
+            <div className="ob-about-team-header">
               <div className="ob-about-eyebrow">
                 <span className="ob-about-eyebrow-dot"></span>
                 The People Behind the Care
@@ -228,20 +218,10 @@ const About = () => {
                 <div
                   className="ob-about-team-card"
                   key={i}
-                  data-aos="fade-up"
-                  data-aos-delay={100 + i * 150}
                 >
                   <div className="ob-about-team-photo-wrap">
                     <div className="ob-about-team-photo-bg"></div>
-                    <img src={member.photo} alt={member.name} className="ob-about-team-photo" />
-                    <div className="ob-about-team-social-overlay">
-                      <a href={member.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="ob-about-team-social">
-                        <i className="bi bi-twitter-x"></i>
-                      </a>
-                      <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="ob-about-team-social">
-                        <i className="bi bi-linkedin"></i>
-                      </a>
-                    </div>
+                    <img src={member.photo} alt={member.name} loading="lazy" className="ob-about-team-photo" />
                   </div>
                   <div className="ob-about-team-info">
                     <h3 className="ob-about-team-name">{member.name}</h3>

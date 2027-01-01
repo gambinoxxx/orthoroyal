@@ -1,87 +1,62 @@
-import React from "react";
-import logo from "../img/sym-logo-inverse.svg";
-//import Navbar from "./Navbar";
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { useLocation } from 'react-router-dom'
-import { animateScroll as scroll } from "react-scroll";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { PHONE_DISPLAY, PHONE_LINK } from "../site";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Services" },
+  { to: "/contact", label: "Contact Us" },
+];
 
 const InnerHeader = () => {
-//
+  const { pathname } = useLocation();
+  const current = `/${pathname.split("/")[1]}`;
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const toTop = () => {
-    scroll.scrollToTop({ delay: 0, duration: 0 });
-  };
-
-
-  //assigning location variable
-  const location = useLocation();
-  
-   //destructuring path name from location
-   const {pathname} = location;
-
-  //Javascript split method to get the name of the path in array
-  const splitLocation = pathname.split("/");
-
-
-  //sticky header
   useEffect(() => {
-    const selectHeader = document.querySelector("#header");
-    if (selectHeader) {
-      document.addEventListener("scroll", () => {
-        window.scrollY > 80
-          ? selectHeader.classList.add("sticked")
-          : selectHeader.classList.remove("sticked");
-      });
-    }
-  }, []);
+    document.body.classList.toggle("mobile-nav-active", menuOpen);
+    return () => document.body.classList.remove("mobile-nav-active");
+  }, [menuOpen]);
 
-  // mobile view menu
-  const mobilemenu = (event) => {
-    event.preventDefault();
-    const mobileNavShow = document.querySelector(".mobile-nav-show");
-    const mobileNavHide = document.querySelector(".mobile-nav-hide");
-    mobileNavShow.classList.toggle("d-none");
-    mobileNavHide.classList.toggle("d-none");
-    document.querySelector("body").classList.toggle("mobile-nav-active");
-  };
+  const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
-  
   return (
-    <>
-      <header id="header" className="header fixed-top">
-        <div className="container-fluid container-xl d-flex align-items-center justify-content-between">
-          <Link to="/" className="logo" onClick={toTop}>
-            <img
-              src={logo}
-              alt="orthoroyal.Ltd"
-              title="orthoroyal.Ltd"
-            />
-          </Link>
-          <span  onClick={mobilemenu}>  
-          <i className="mobile-nav-toggle mobile-nav-show bi bi-list"     
-          ></i>
-          <i className="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
-          </span>
-          <nav id="navbar" className="navbar">
-          <ul onClick={mobilemenu}>
-            <li >
-              <Link to ="/"  className={splitLocation[1] === "" ? "active" : ""}> Home</Link>
-            </li>
-            <li>
-            <Link to ="/about"  className={splitLocation[1] === "about" ? "active" : ""}> About Us</Link>
-            </li>
-            <li>
-            <Link to ="/services"  className={splitLocation[1] === "services" ? "active" : ""}> Services</Link>
-            </li>
-            <li>
-            <Link to ="/contact"  className={splitLocation[1] === "contact" ? "active" : ""}> Contact Us</Link>
-            </li>
-          </ul>
-        </nav>
+    <header id="header" className="header fixed-top">
+      <div className="container-fluid container-xl d-flex align-items-center justify-content-between">
+        <Link to="/" className="logo" onClick={toTop}>
+          <img src="/img/logo-inverse.webp" alt="Orthoroyal Prosthetics" width="101" height="56" />
+        </Link>
+
+        <div className="header-actions">
+          <nav id="navbar" className="navbar" aria-label="Main">
+            <ul onClick={() => setMenuOpen(false)}>
+              {links.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className={current === to ? "active" : ""}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <a href={PHONE_LINK} className="header-call" aria-label={`Call us on ${PHONE_DISPLAY}`}>
+            <i className="bi bi-telephone"></i>
+            <span className="header-call-text">{PHONE_DISPLAY}</span>
+          </a>
+
+          <button
+            type="button"
+            className="mobile-nav-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="navbar"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            <i className={`bi ${menuOpen ? "bi-x" : "bi-list"}`}></i>
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 };
 
