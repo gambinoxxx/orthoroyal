@@ -41,6 +41,15 @@ const contactTiles = [
 ];
 
 const SEND_ERROR = "Sorry, your message did not send.";
+const SEND_TIMEOUT = 10000;
+const withTimeout = (promise) => {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("timed out")), SEND_TIMEOUT);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+};
+
 const EMPTY_FORM = { username: "", email: "", phone: "", subject: "", message: "" };
 
 const Contact = () => {
@@ -57,7 +66,7 @@ const Contact = () => {
   const validateValues = (inputValues) => {
     let errs = {};
     if (inputValues.username.length < 2) errs.username = "Name must be at least 2 characters";
-    if (!/^\S+@\S+\.\S+$/.test(inputValues.email.trim())) errs.email    = "Please enter a valid email address";
+    if (inputValues.email.trim() && !/^\S+@\S+\.\S+$/.test(inputValues.email.trim())) errs.email = "Please enter a valid email address";
     if (inputValues.phone.replace(/\D/g, "").length < 10) errs.phone = "Please enter a phone number with at least 10 digits";
     if (inputValues.subject.length < 5)  errs.subject  = "Subject must be at least 5 characters";
     if (inputValues.message.length < 10) errs.message  = "Message must be at least 10 characters";
@@ -83,39 +92,52 @@ const Contact = () => {
     const gotcha = form.current.elements._gotcha.value;
     leadId.current = leadId.current || newLeadId();
 
-    try {
-      const result = await sendLead({
-        id: leadId.current,
-        name: username.trim(),
-        phone: phone.trim(),
-        email: email.trim(),
-        interest: subject.trim(),
-        message: message.trim(),
-        _gotcha: gotcha,
-      });
-      if (!result.ok) {
-        setFailed(result.message || SEND_ERROR);
-        return;
-      }
-    } catch {
-      setFailed(SEND_ERROR);
+    const contactEmail = email.trim();
+
+    // Sent side by side, so the clinic still hears about it if Growlinkz is down.
+    const [lead, copy] = await Promise.allSettled([
+      withTimeout(
+        sendLead({
+          id: leadId.current,
+          name: username.trim(),
+          phone: phone.trim(),
+          email: contactEmail || undefined,
+          interest: subject.trim(),
+          message: message.trim(),
+          _gotcha: gotcha,
+        })
+      ),
+      // Spam bots fill in _gotcha; never email those to the clinic.
+      gotcha
+        ? Promise.reject(new Error("spam"))
+        : withTimeout(
+            emailjs.send(
+              "service_k80xoyk",
+              "template_q6z4pl4",
+              {
+                username,
+                email: contactEmail,
+                subject,
+                message: `${message}\n\nPhone: ${phone}\nEmail: ${contactEmail || "not given"}`,
+              },
+              "yV95_dZd7WA5uN3f7"
+            )
+          ),
+    ]);
+    setSending(false);
+
+    const leadSaved = lead.status === "fulfilled" && lead.value.ok;
+    const emailSent = copy.status === "fulfilled";
+    // Log the reason only, never what the visitor typed.
+    if (!leadSaved) console.error("Growlinkz lead not saved:", lead.reason?.message || lead.value?.message);
+    if (!emailSent && !gotcha) console.error("Clinic email not sent:", copy.reason?.text || copy.reason?.message || "no response");
+
+    if (!leadSaved && !emailSent) {
+      setFailed(lead.value?.message || SEND_ERROR);
       return;
-    } finally {
-      setSending(false);
     }
 
-    // The enquiry is saved; also email the clinic a copy (not for spam bots).
-    if (!gotcha) {
-      emailjs
-        .send(
-          "service_k80xoyk",
-          "template_q6z4pl4",
-          { username, email, subject, message: `${message}\n\nPhone: ${phone}` },
-          "yV95_dZd7WA5uN3f7"
-        )
-        .catch(() => {});
-      trackLead("form");
-    }
+    if (!gotcha) trackLead("form");
     leadId.current = null;
     setInputFields(EMPTY_FORM);
     setSent(true);
@@ -243,7 +265,7 @@ const Contact = () => {
                         autoComplete="email"
                         placeholder=" "
                       />
-                      <label htmlFor="ob-email">Email Address</label>
+                      <label htmlFor="ob-email">Email Address (optional)</label>
                       <span className="ob-contact-field-bar"></span>
                       {errors.email && <small className="ob-contact-error">{errors.email}</small>}
                     </div>

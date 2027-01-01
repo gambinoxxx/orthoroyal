@@ -4,7 +4,7 @@ Marketing site for a prosthetics and orthotics clinic in Lagos. Live at https://
 
 ## Stack
 
-Create React App 5, React 18, react-router 6, plain CSS. There is no backend. The contact form posts to the Growlinkz leads API (`src/leads.js`), then emails the clinic a copy through EmailJS. The API only accepts enquiries from the live domain.
+Create React App 5, React 18, react-router 6, plain CSS. There is no backend. The contact form posts to the Growlinkz leads API (`src/leads.js`) and emails the clinic through EmailJS at the same time; visitors see an error only if both fail. The API only accepts enquiries from the live domain.
 
 ## Commands
 
