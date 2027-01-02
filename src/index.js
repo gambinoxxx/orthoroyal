@@ -2,11 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
-import 'bootstrap/dist/css/bootstrap.css';
-import 'react-multi-carousel/lib/styles.css';
-import './icons.css';
 import './index.css';
-import './components/Carousel.css';
 import App from './App';
 import { initAnalytics } from './analytics';
 import { rememberVisit } from './leads';

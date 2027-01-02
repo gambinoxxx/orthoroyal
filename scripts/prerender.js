@@ -36,8 +36,7 @@ async function purgeCss(pages) {
     const [{ css }] = await new PurgeCSS().purge({
       content: [path.join(build, "static/js/*.js"), ...pages.map((raw) => ({ raw, extension: "html" }))],
       css: [full],
-      // Class names assembled at runtime, e.g. `ob-clients-track--${direction}`.
-      safelist: { greedy: [/^ob-/, /^c-/, /react-multi/] },
+      safelist: { greedy: [/^ob-/] },
     });
     fs.writeFileSync(full, css);
   }
@@ -71,7 +70,7 @@ function fill(template, s, route, page, body) {
     `<meta property="og:title" content="${esc(page.title)}">`,
     `<meta property="og:description" content="${esc(page.description)}">`,
     route === "/"
-      ? `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/img/hero-1-480.webp 480w, /img/hero-1-720.webp 720w" imagesizes="(max-width: 991px) 100vw, 50vw">`
+      ? `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/img/person-1-1100.webp 1100w, /img/person-1-1920.webp 1920w" imagesizes="(max-width: 980px) 942px, 100vw">`
       : "",
     `<script type="application/ld+json">${JSON.stringify(jsonLd(s)).replace(/</g, "\\u003c")}</script>`,
   ].join("");
