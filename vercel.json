@@ -9,17 +9,11 @@
   "headers": [
     {
       "source": "/static/(.*)",
-      "redirects": [
-    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
-  ],
-  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/(img|fonts)/(.*)",
-      "redirects": [
-    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
-  ],
-  "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
     }
   ]
 }
