@@ -1,14 +1,14 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import Preloader from "./layout/Preloader";
-import { SERVICES } from "./sections/services";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { PAGES, NOT_FOUND } from "./site";
 
 const Home = lazy(() => import("./ui/Home"));
+// const Career = lazy(() => import("./ui/Career"));
 const Contact = lazy(() => import("./ui/Contact"));
 const About = lazy(() => import("./ui/About"));
 const Service = lazy(() => import("./ui/Service"));
-const ServiceDetail = lazy(() => import("./ui/ServiceDetail"));
 const NoPage = lazy(() => import("./layout/NoPage"));
 
 // The router is supplied by index.js (browser) or entry-server.js (build time).
@@ -32,13 +32,12 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="services" element={<Service />} />
-          {SERVICES.map(({ slug }) => (
-            <Route key={slug} path={`services/${slug}`} element={<ServiceDetail slug={slug} />} />
-          ))}
+          {/* <Route path="careers" element={<Career />} /> */}
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NoPage />} />
         </Routes>
       </Suspense>
+      <WhatsAppButton />
     </>
   );
 }

@@ -3,14 +3,23 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/static/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "redirects": [
+    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
+  ],
+  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/(img|fonts)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "redirects": [
+    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
+  ],
+  "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
     }
   ]
 }
