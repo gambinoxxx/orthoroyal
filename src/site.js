@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.orthoroyal.com.ng";
 // Calls and WhatsApp: the number on the clinic's Google listing.
 export const PHONE_DISPLAY = "0916 080 1141";
 export const PHONE_LINK = "tel:+2349160801141";
-export const EMAIL = "info@orthoroyal.com.ng";
+export const EMAIL = "adewemimo@orthoroyal.com.ng";
 export const WHATSAPP_LINK =
   "https://wa.me/2349160801141?text=" +
   encodeURIComponent("Hello Orthoroyal, I would like to book a consultation.");

@@ -82,11 +82,7 @@ const Revenue = () => {
             />
           </div>
 
-          {/* Floating badge */}
-          <div className="ob-revenue-badge">
-            <span className="ob-revenue-badge-pulse"></span>
-            <span className="ob-revenue-badge-text">ISO Certified</span>
-          </div>
+          {/* Floating badge */}
 
           {/* Floating stat card */}
           <div className="ob-revenue-float-card">
