@@ -28,7 +28,6 @@ const values = [
 ];
 
 const whyUs = [
-  { icon: 'bi-award', label: 'ISO Certified Practice' },
   { icon: 'bi-people', label: 'Patient-First Philosophy' },
   { icon: 'bi-cpu', label: 'Latest Prosthetic Technology' },
   { icon: 'bi-geo-alt', label: 'Pan-African Reach' },
@@ -72,8 +71,8 @@ const About = () => {
                 </div>
                 <img src={about_img} alt="Orthoroyal — Our Story" className="ob-about-story-img" />
                 <div className="ob-about-story-badge">
-                  <span className="ob-about-story-badge-year">2024</span>
-                  <span className="ob-about-story-badge-label">Founded in Lagos</span>
+                  <span className="ob-about-story-badge-year">15+</span>
+                  <span className="ob-about-story-badge-label">Years in Business</span>
                 </div>
               </div>
             </div>
@@ -88,7 +87,7 @@ const About = () => {
                 Restoring <em>Lives.</em>
               </h1>
               <p className="ob-about-story-lead">
-                Orthoroyal was founded in 2024 with a single, clear purpose — to make
+                For over 15 years, Orthoroyal has had a single, clear purpose — to make
                 world-class prosthetic and orthotic care accessible to every African
                 who needs it.
               </p>
