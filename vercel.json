@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/:slug(consultations|maintenance|components|rehabilitation)", "destination": "/services", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/static/(.*)",

@@ -1,40 +1,34 @@
 import React from "react";
-import Header from "../sections/Header";
-import Hero from "../sections/Hero";
-import NeedPicker from "../sections/NeedPicker";
-import Care from "../sections/Care";
-import Ticker from "../sections/Ticker";
-import Models from "../sections/Models";
-import OurPromise from "../sections/OurPromise";
-import Steps from "../sections/Steps";
-import Marquee from "../sections/Marquee";
-import ServicesList from "../sections/ServicesList";
-import Founder from "../sections/Founder";
-import Stories from "../sections/Stories";
-import Questions from "../sections/Questions";
-import ContactSection from "../sections/ContactSection";
-import Footer from "../sections/Footer";
+import InnerHeader from "../components/InnerHeader";
+import Footer from "../components/Footer";
+import Carousel from "../components/Carousel";
+import Models3D from "../components/Models3D";
+import ClientList from "../components/ClientList";
+import ServiceList from "../components/ServiceList";
+import Revenue from "../components/Revenue";
+import Faq from "../components/Faq";
+import Testimonials from "../components/Testimonials";
 
-const Home = () => (
-  <>
-    <Header />
-    <main id="main">
-      <Hero />
-      <NeedPicker />
-      <Care />
-      <Ticker />
-      <Models />
-      <OurPromise />
-      <Steps />
-      <Marquee />
-      <ServicesList />
-      <Founder />
-      <Stories />
-      <Questions />
-      <ContactSection />
-    </main>
-    <Footer />
-  </>
-);
+const Home = () => {
+  return (
+    <>
+      <InnerHeader />
+      <main id="main">
+        <Carousel />
+        <ServiceList/>
+        <Models3D/>
+        <ClientList/>
+       <Revenue/>
+        <Faq/>
+        <Testimonials/>
+      </main>
+      <Footer />
+    </>
+  );
+};
 
 export default Home;
+
+
+
+
